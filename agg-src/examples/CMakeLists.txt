@@ -473,3 +473,15 @@ IF( agg_USE_AGG2D )
     TARGET_LINK_LIBRARIES( agg2_demo agg::agg )
 
 ENDIF( agg_USE_AGG2D )
+
+# Enable DPI awareness for all Visual Studio executable targets
+# (Manifest Tool -> Input and Output -> DPI Awareness)
+if(MSVC)
+  get_property(_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+  foreach(_t IN LISTS _targets)
+    get_target_property(_type ${_t} TYPE)
+    if(_type STREQUAL "EXECUTABLE")
+      set_property(TARGET ${_t} PROPERTY VS_DPI_AWARE "PerMonitor")
+    endif()
+  endforeach()
+endif()
